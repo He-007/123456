@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的个人网页</title>
+    <!-- 引入Tailwind CSS（无需额外下载，直接在线引用） -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入图标库（丰富图标展示） -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- 自定义样式（简单微调，提升质感） -->
+    <style>
+        /* 平滑滚动 */
+        html { scroll-behavior: smooth; }
+        /* 卡片悬停动效 */
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.08); }
+        /* 文字渐变 */
+        .text-gradient { background: linear-gradient(to right, #3b82f6, #8b5cf6); -webkit-background-clip: text; color: transparent; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans">
+    <!-- 顶部导航栏（固定顶部，滚动不变） -->
+    <header class="fixed top-0 left-0 w-full bg-white/95 backdrop-blur-sm shadow-sm z-50 py-3">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <h1 class="text-xl font-bold text-gradient">我的个人主页</h1>
+            <nav class="hidden md:flex space-x-6">
+                <a href="#info" class="hover:text-blue-600 transition">个人信息</a>
+                <a href="#intro" class="hover:text-blue-600 transition">自我介绍</a>
+                <a href="#hobby" class="hover:text-blue-600 transition">兴趣爱好</a>
+            </nav>
+            <!-- 移动端菜单按钮 -->
+            <button class="md:hidden text-xl" id="menuBtn">
+                <i class="fa fa-bars"></i>
+            </button>
+        </div>
+        <!-- 移动端导航菜单（默认隐藏） -->
+        <div class="md:hidden hidden bg-white shadow-md absolute w-full" id="mobileMenu">
+            <div class="container mx-auto px-4 py-2 flex flex-col space-y-3">
+                <a href="#info" class="py-2 hover:text-blue-600 transition">个人信息</a>
+                <a href="#intro" class="py-2 hover:text-blue-600 transition">自我介绍</a>
+                <a href="#hobby" class="py-2 hover:text-blue-600 transition">兴趣爱好</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主内容区 -->
+    <main class="container mx-auto px-4 pt-24 pb-16">
+        <!-- 1. 个人信息模块 -->
+        <section id="info" class="mb-16">
+            <div class="bg-white rounded-2xl shadow-md p-6 md:p-10 max-w-4xl mx-auto card-hover">
+                <div class="flex flex-col md:flex-row items-center gap-8">
+                    <!-- 头像 -->
+                    <div class="w-40 h-40 rounded-full overflow-hidden border-4 border-blue-100">
+                        <img src="001.jpg" alt="个人头像" class="w-full h-full object-cover">
+                    </div>
+                    <!-- 信息详情 -->
+                    <div class="w-full md:w-auto">
+                        <h2 class="text-2xl md:text-3xl font-bold mb-4">张三</h2>
+                        <p class="text-lg text-slate-600 mb-6">前端开发爱好者 | 在校学生</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-slate-700">
+                            <div class="flex items-center">
+                                <i class="fa fa-envelope text-blue-500 mr-3 text-lg"></i>
+                                <span>zhangsan@xxx.com</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fa fa-phone text-blue-500 mr-3 text-lg"></i>
+                                <span>138-xxxx-xxxx</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fa fa-graduation-cap text-blue-500 mr-3 text-lg"></i>
+                                <span>XX大学 | 计算机科学与技术</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fa fa-map-marker text-blue-500 mr-3 text-lg"></i>
+                                <span>XX省 XX市</span>
+                            </div>
+                        </div>
+                        <!-- 社交账号 -->
+                        <div class="flex space-x-4 mt-6">
+                            <a href="#" class="w-10 h-10 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center hover:bg-blue-600 hover:text-white transition">
+                                <i class="fa fa-github"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center hover:bg-blue-600 hover:text-white transition">
+                                <i class="fa fa-weixin"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center hover:bg-blue-600 hover:text-white transition">
+                                <i class="fa fa-weibo"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. 自我介绍模块 -->
+        <section id="intro" class="mb-16">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-2xl md:text-3xl font-bold text-center mb-2">关于我</h2>
+                <div class="w-16 h-1 bg-blue-500 mx-auto mb-10"></div>
+                <div class="bg-white rounded-2xl shadow-md p-6 md:p-10 card-hover">
+                    <p class="text-slate-700 leading-relaxed mb-4">
+                        大家好，我是张三，目前就读于XX大学计算机科学与技术专业，是一名热爱编程的在校学生，主攻前端开发方向。
+                    </p>
+                    <p class="text-slate-700 leading-relaxed mb-4">
+                        从大一开始接触编程，先后学习了HTML、CSS、JavaScript、React等技术，喜欢通过代码实现各种创意功能，享受从0到1搭建网页的过程。平时会主动阅读技术文档、逛技术社区，不断积累开发经验，也会记录自己的学习笔记，希望能在技术道路上稳步成长。
+                    </p>
+                    <p class="text-slate-700 leading-relaxed mb-4">
+                        性格开朗乐观，喜欢与人交流合作，在校期间曾参与小组项目开发，负责前端页面搭建和交互实现，锻炼了团队协作能力和问题解决能力。
+                    </p>
+                    <p class="text-slate-700 leading-relaxed">
+                        未来希望继续深耕前端领域，不断学习新技术、新框架，提升自己的技术水平，努力成为一名优秀的前端开发工程师，用代码创造更多有价值的产品～
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. 兴趣爱好模块 -->
+        <section id="hobby">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-2xl md:text-3xl font-bold text-center mb-2">我的兴趣爱好</h2>
+                <div class="w-16 h-1 bg-blue-500 mx-auto mb-10"></div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- 爱好1：编程 -->
+                    <div class="bg-white rounded-2xl shadow-md p-6 text-center card-hover">
+                        <div class="w-16 h-16 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center mx-auto mb-4">
+                            <i class="fa fa-code text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">编程开发</h3>
+                        <p class="text-slate-600">
+                            闲暇时喜欢钻研新技术，尝试开发小项目，比如个人博客、工具类网页，享受代码带来的成就感。
+                        </p>
+                    </div>
+                    <!-- 爱好2：阅读 -->
+                    <div class="bg-white rounded-2xl shadow-md p-6 text-center card-hover">
+                        <div class="w-16 h-16 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center mx-auto mb-4">
+                            <i class="fa fa-book text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">阅读</h3>
+                        <p class="text-slate-600">
+                            喜欢读技术书籍、散文和科普读物，既能提升专业能力，也能拓宽知识面，丰富精神世界。
+                        </p>
+                    </div>
+                    <!-- 爱好3：运动 -->
+                    <div class="bg-white rounded-2xl shadow-md p-6 text-center card-hover">
+                        <div class="w-16 h-16 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center mx-auto mb-4">
+                            <i class="fa fa-basketball-ball text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">运动健身</h3>
+                        <p class="text-slate-600">
+                            经常打篮球、跑步，保持规律运动，既能锻炼身体，也能缓解学习和编程带来的压力。
+                        </p>
+                    </div>
+                    <!-- 爱好4：摄影 -->
+                    <div class="bg-white rounded-2xl shadow-md p-6 text-center card-hover">
+                        <div class="w-16 h-16 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center mx-auto mb-4">
+                            <i class="fa fa-camera text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">摄影</h3>
+                        <p class="text-slate-600">
+                            喜欢用镜头记录生活中的美好瞬间，比如风景、人文，偶尔会学习摄影技巧，提升拍照水平。
+                        </p>
+                    </div>
+                    <!-- 爱好5：音乐 -->
+                    <div class="bg-white rounded-2xl shadow-md p-6 text-center card-hover">
+                        <div class="w-16 h-16 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center mx-auto mb-4">
+                            <i class="fa fa-music text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">音乐</h3>
+                        <p class="text-slate-600">
+                            闲暇时会听流行、轻音乐，偶尔弹吉他放松心情，音乐能给我带来很多创作灵感。
+                        </p>
+                    </div>
+                    <!-- 爱好6：旅行 -->
+                    <div class="bg-white rounded-2xl shadow-md p-6 text-center card-hover">
+                        <div class="w-16 h-16 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center mx-auto mb-4">
+                            <i class="fa fa-plane text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">旅行</h3>
+                        <p class="text-slate-600">
+                            喜欢去不同的城市旅行，感受各地的风土人情，开阔眼界，增长见识，丰富人生阅历。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="bg-slate-900 text-white py-8">
+        <div class="container mx-auto px-4 text-center">
+            <p class="mb-2">© 2025 我的个人网页 | 版权所有</p>
+            <p class="text-slate-400 text-sm">用心记录生活，努力提升自己</p>
+        </div>
+    </footer>
+
+    <!-- 简单交互JS（移动端菜单切换） -->
+    <script>
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            // 切换菜单图标（ bars ↔ times ）
+            const icon = menuBtn.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        });
+        // 移动端菜单点击后自动关闭
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuBtn.querySelector('i').classList.replace('fa-times', 'fa-bars');
+            });
+        });
+    </script>
+</body>
+</html>
